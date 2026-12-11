@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roger Sant · Portfólio</title>
+<meta name="description" content="Roger Sant, fotógrafo e videomaker em Salvador. Histórias contadas pelo meu ponto de vista.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="theme-color" content="#0b1a11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roger Sant · meu ponto de vista">
+<meta property="og:description" content="Fotografia, vídeo, conteúdo e direção criativa em Salvador.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/bringbold-regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/sanandres-regular.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* VOICE: contemplativo e cuidado, natureza organizada, cinema com névoa
+   IDEA: um filme de manhã na serra; névoa, camadas de montanha, luz tratada
+   PICTURE: paisagem enevoada em camadas que se movem, depois cartões verticais com o central em foco
+   COLOUR and TYPE: verde-floresta e quase preto dominantes, offwhite, terra; laranja só como brasa; Bringbold Nineties nos títulos + San Andres no resto
+   LAYOUT: abertura centralizada, marcas em faixa clara, galeria em carrossel, serviços em cartões, sobre em vidro fosco, contato ao entardecer */
+@font-face{font-family:Bringbold;src:url(fonts/bringbold-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Bringbold;src:url(fonts/bringbold-oblique.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"San Andres";src:url(fonts/sanandres-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+:root{color-scheme:dark;--display:Bringbold,Georgia,serif;--text:"San Andres","Arial Narrow",sans-serif;
+--night:#0b1a11;--forest:#034023;--deep:#0f2519;--cream:#F3ECD0;--earth:#64281A;--orange:#F2921D;--sky:#61B1E6;
+--mist:rgba(243,236,208,.72);--glass:rgba(243,236,208,.10);--glassline:rgba(243,236,208,.22)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--cream);font:400 19px/1.5 var(--text);overflow-x:clip}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;line-height:1;text-wrap:balance;font-weight:400;font-family:var(--display);letter-spacing:-.005em}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.hand{font-family:var(--display);font-style:italic;font-weight:400}
+.label{font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--mist)}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px);position:relative}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:overlay}
+a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:4px;border-radius:999px}
+
+/* cena de névoa (troca pela sua foto quando tiver) */
+.scene{position:absolute;inset:0;overflow:hidden}
+.scene svg{position:absolute;inset:-4% 0 0;width:100%;height:104%}
+.scene .photo{position:absolute;inset:0;background-size:cover;background-position:center}
+.fog{animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+
+/* cabeçalho */
+header{position:fixed;inset:0 0 auto;z-index:30;transition:background .5s,backdrop-filter .5s}
+header.solid{background:rgba(11,26,17,.72);backdrop-filter:blur(14px)}
+.nav{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+.logo{display:block;width:96px;height:30px;background:url(img/logo-creme.png) left center/contain no-repeat;text-indent:-9999px;overflow:hidden}
+.logo{opacity:0;transition:opacity .5s}
+header.solid .logo{background-image:url(img/logo-laranja.png);opacity:1}
+.nav ul{display:flex;flex-wrap:wrap;gap:0 26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:18px;padding:10px 0;display:inline-block;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--orange)}
+
+/* abertura */
+.hero{min-height:max(620px,100svh);display:grid;place-items:center;text-align:center;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 30% at 50% 50%,rgba(11,26,17,.16),transparent 80%),linear-gradient(rgba(11,26,17,.25),rgba(11,26,17,0) 30%,rgba(11,26,17,.1) 65%,rgba(11,26,17,.95))}
+.hero .photo{inset:-2% 0 -18% 0;background-position:center 52%;filter:saturate(.88) contrast(1.04)}
+.brand{display:block;width:clamp(240px,36vw,500px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 30px rgba(11,26,17,.35))}
+.hero h1,.hero p{text-shadow:0 2px 24px rgba(11,26,17,.45)}
+.hero .copy{position:relative;z-index:2;padding:100px max(5vw,16px) 110px;max-width:900px}
+.hero .bio{margin:26px auto 0;max-width:40ch;font-size:19px;line-height:1.45;color:var(--cream);opacity:.9}
+.hero .btns{margin-top:28px}
+.mark{width:58px;height:58px;margin:0 auto 18px;display:block}
+.hero .label{display:flex;justify-content:center;gap:28px}
+.hero .slogan{color:var(--earth);text-shadow:none;font-size:clamp(20px,2vw,27px);margin-top:14px;letter-spacing:.01em;opacity:0;animation:fadein 1.6s .5s ease forwards}
+.hero .slogan .scribble{bottom:-8px;height:10px}.hero .slogan .scribble path{stroke-width:2}
+@keyframes fadein{to{opacity:1}}
+.enter{position:absolute;z-index:2;bottom:84px;left:50%;transform:translateX(-50%);font-size:17px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--mist);transition:color .4s}
+.enter:hover{color:var(--cream)}
+.hero h1 .hand{position:relative;display:inline-block}
+.scribble{position:absolute;left:0;bottom:-4px;width:100%;height:16px;overflow:visible}
+.scribble path{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.8s .9s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero p{margin:22px auto 0;font-size:21px;max-width:48ch;color:var(--mist)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-size:18px;letter-spacing:.02em;text-decoration:none;background:var(--cream);color:var(--forest);border:1px solid var(--cream);transition:background .4s,color .4s}
+.pill.glass{background:var(--glass);color:var(--cream);border-color:var(--glassline);backdrop-filter:blur(10px)}
+.pill.hot{background:var(--orange);border-color:var(--orange);color:var(--earth);box-shadow:0 10px 30px -10px rgba(242,146,29,.7)}
+.pill.hot:hover{background:var(--cream);border-color:var(--cream);color:var(--earth)}
+.pill:hover{background:var(--orange);border-color:var(--orange);color:var(--night)}
+.scroll-hint{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(var(--cream),transparent);animation:hint 2.4s ease-in-out infinite}
+@keyframes hint{50%{opacity:.25}}
+
+/* aparecer devagar */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* marcas, em faixa clara */
+.brands{background:var(--cream);color:var(--forest);text-align:center}
+.brands .label{color:#5c6b55}
+.brands h2{font-size:clamp(28px,3.2vw,40px);margin-top:14px;color:var(--orange)}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid #d9d0ae;border-left:1px solid #d9d0ae}
+.logo-slot{min-height:118px;display:grid;place-items:center;padding:22px;border-right:1px solid #d9d0ae;border-bottom:1px solid #d9d0ae;font-size:19px;line-height:1.25;color:#6e7a66;transition:color .4s,background .4s}
+.logo-slot:hover{color:var(--forest);background:#ece3c2}
+.logo-slot img{max-width:100%;height:auto;opacity:.78;transition:opacity .4s,transform .4s}
+.logo-slot:hover img{opacity:1;transform:scale(1.04)}
+.note{font-size:16px;opacity:.7;margin-top:18px}
+
+/* galeria: carrossel com o cartão do centro em foco */
+.gallery{overflow:hidden;padding-inline:0}
+.gallery::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,26,17,.75),rgba(11,26,17,.35) 45%,rgba(11,26,17,.9));pointer-events:none}
+.gallery .wrap,.gallery .track,.gallery .ctrl,.gallery .caption{position:relative;z-index:2}
+.gallery .wrap{padding-inline:max(5vw,16px);text-align:center}
+.gallery h2{margin-top:14px}
+.track{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;padding:44px calc(50% - clamp(110px,11vw,140px));scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{all:unset;cursor:pointer;flex:0 0 clamp(220px,22vw,280px);aspect-ratio:3/4.6;border-radius:24px;overflow:hidden;position:relative;scroll-snap-align:center;
+  transform:scale(.84);opacity:.5;filter:saturate(.6);transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s,filter .7s,box-shadow .7s}
+.card.active{transform:scale(1);opacity:1;filter:none;box-shadow:0 0 0 6px var(--cream),0 30px 60px -20px rgba(0,0,0,.7)}
+.card:focus-visible{outline:2px solid var(--orange);outline-offset:10px;border-radius:24px}
+.card i,.full i{position:absolute;inset:0;background-size:cover;background-position:center}
+.card span{position:absolute;left:18px;right:18px;bottom:16px;font:400 26px/1 var(--display);text-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0;transition:opacity .5s}
+.card.active span{opacity:1}
+.caption{text-align:center;min-height:3.6em;margin-top:4px;color:var(--mist)}
+.caption b{display:block;color:var(--cream);font:400 26px/1.2 var(--display)}
+.ctrl{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.ctrl button{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glassline);backdrop-filter:blur(10px);font-size:20px;transition:background .3s}
+.ctrl button:hover{background:rgba(243,236,208,.22)}
+.gallery .note{position:relative;z-index:2;text-align:center}
+
+/* a foto que se abre até ocupar a tela */
+.full{position:fixed;z-index:50;overflow:hidden;border-radius:24px;background:var(--night);transition:top .9s cubic-bezier(.7,0,.2,1),left .9s cubic-bezier(.7,0,.2,1),width .9s cubic-bezier(.7,0,.2,1),height .9s cubic-bezier(.7,0,.2,1),border-radius .9s}
+.full.open{top:0!important;left:0!important;width:100vw!important;height:100svh!important;border-radius:0;overflow-y:auto;overscroll-behavior:contain}
+.cover{position:relative;height:100%;min-height:100%}
+.full.open .cover{height:100svh}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,26,17,.1),rgba(11,26,17,.25) 40%,rgba(11,26,17,.9) 72%,rgba(11,26,17,.96))}
+.full .word{position:absolute;z-index:2;inset:auto max(5vw,16px) clamp(70px,12vh,130px);text-align:center;opacity:0;transform:translateY(30px);transition:opacity .9s .7s,transform .9s .7s}
+.full.open .word{opacity:1;transform:none}
+.full .word h3{font-size:clamp(46px,8vw,116px);line-height:.98;max-width:14ch;margin:0 auto}
+.full .word p{margin-top:12px;color:var(--mist)}
+.down{display:inline-block;margin-top:22px;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--mist)}
+.full .x{all:unset;cursor:pointer;position:fixed;z-index:60;top:18px;right:max(5vw,16px);width:48px;height:48px;border-radius:50%;background:rgba(11,26,17,.45);border:1px solid var(--glassline);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:22px;opacity:0;transition:opacity .4s .8s}
+.full.open .x{opacity:1}
+.proj{max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,96px) max(5vw,16px) clamp(64px,8vw,110px)}
+.proj-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:start;padding-bottom:36px;border-bottom:1px solid var(--glassline)}
+.proj-head h4{margin:0;font:400 clamp(32px,4vw,48px)/1 var(--display)}
+.proj-head .client{margin-top:10px;color:var(--mist)}
+.proj-head p{color:var(--mist);font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{padding:6px 14px;border-radius:999px;border:1px solid var(--glassline);font-size:16px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px;margin-top:36px;align-items:end}
+.piece{display:block;text-decoration:none;color:inherit}
+.piece .ph{border-radius:16px;overflow:hidden;position:relative;transition:transform .5s}
+.piece:hover .ph{transform:translateY(-4px)}
+.piece.video{grid-column:span 2}
+.piece.video:only-child{grid-column:1/-1}.piece.video:only-child .ph b{width:64px;height:64px;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%)}.piece.video:only-child .ph b::after{border-left-width:18px;border-top-width:11px;border-bottom-width:11px}
+.piece.video .ph{aspect-ratio:16/9}.piece.story .ph{aspect-ratio:9/16}.piece.foto .ph{aspect-ratio:4/5}
+.piece .ph b{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(243,236,208,.9);display:grid;place-items:center}
+.piece .ph b::after{content:"";border-left:12px solid var(--forest);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.piece.foto .ph b{display:none}
+.pieces:has(.piece.foto):not(:has(.piece.video,.piece.story)){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.pieces:has(.piece.foto):not(:has(.piece.video,.piece.story)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.piece.foto .ph img{display:none}
+button.piece{all:unset;cursor:pointer;display:block}
+button.piece:focus-visible .ph{outline:2px solid var(--orange);outline-offset:4px}
+.player{position:fixed;inset:0;z-index:70;display:none;place-items:center;align-content:center;gap:12px;padding:24px;background:rgba(6,14,9,.88);backdrop-filter:blur(12px)}
+.player.on{display:grid}
+.player img{max-height:min(86svh,1000px);max-width:min(92vw,1280px);border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.player [hidden]{display:none}
+.player video{max-height:min(84svh,900px);max-width:min(92vw,1280px);width:auto;border-radius:18px;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.player p{display:none;text-align:center;color:var(--mist);font-family:var(--display);font-size:22px}
+.player .x{all:unset;cursor:pointer;position:fixed;top:18px;right:max(5vw,16px);width:48px;height:48px;border-radius:50%;background:var(--glass);border:1px solid var(--glassline);display:grid;place-items:center;font-size:22px}
+.piece small{display:block;margin-top:10px;font-size:16px;color:var(--mist)}
+@media(max-width:700px){.proj-head{grid-template-columns:minmax(0,1fr)}.piece.video{grid-column:1/-1}.pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* serviços em cartões, como uma série de stories */
+.services{background:var(--deep)}
+.services .head{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between;margin-bottom:44px}
+.services .head p{color:var(--mist);max-width:44ch}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svc article{border-radius:24px;padding:28px 24px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.svc article:nth-child(1){background:var(--forest)}
+.svc article:nth-child(2){background:var(--cream);color:var(--forest)}
+.svc article:nth-child(3){background:var(--earth)}
+.svc article:nth-child(4){background:var(--glass);border:1px solid var(--glassline)}
+.svc svg{width:34px;height:34px}
+.svc h3{font-size:32px}
+.svc p{margin-top:10px;opacity:.85}
+
+/* sobre, em vidro fosco */
+.about{overflow:hidden}
+.about::after{content:"";position:absolute;inset:0;background:rgba(11,26,17,.35)}
+.panel{position:relative;z-index:2;max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;
+  padding:clamp(22px,4vw,48px);border-radius:32px;background:rgba(15,37,25,.38);border:1px solid var(--glassline);backdrop-filter:blur(22px) saturate(1.2)}
+.portrait{aspect-ratio:4/5;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(170deg,#5d7363,#2c4637)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.portrait p{position:absolute;inset:auto 0 18px;text-align:center;font:400 24px/1 var(--display);color:var(--mist)}
+.panel h2{font-size:clamp(28px,3.2vw,40px);line-height:1.08}
+.panel hr{border:0;border-top:1px solid var(--glassline);margin:22px 0}
+.panel .txt p+p{margin-top:16px}
+.panel .txt p{max-width:56ch;color:var(--mist)}
+.panel .txt .quote{font-size:clamp(30px,3.4vw,40px);color:var(--orange);margin-top:22px!important;line-height:1.1}
+.panel .btns{justify-content:flex-start}
+
+/* contato ao entardecer */
+.dusk{text-align:center;overflow:hidden;min-height:620px;display:grid;place-items:center}
+.dusk::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,26,17,.2),rgba(11,26,17,.75))}
+.dusk .wrap{z-index:2}
+.dusk h2{font-size:clamp(44px,6.4vw,84px)}
+.dusk p{max-width:48ch;margin:18px auto 0;color:var(--mist);font-size:21px}
+.dusk .btns{margin-top:34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding:24px max(5vw,16px);font-size:17px;color:var(--mist)}
+
+@media(max-width:980px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.panel{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.nav ul{gap:0 16px}.svc{grid-template-columns:minmax(0,1fr)}.svc article{min-height:0}.hero .label{gap:14px;letter-spacing:.2em;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.scribble path{stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+<header id="top">
+  <nav class="nav" aria-label="Principal">
+    <a class="logo" href="#inicio">Roger Sant</a>
+    <ul>
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio" aria-label="Abertura">
+    <div class="scene" data-scene="dawn" data-photo="img/abertura.jpg"></div>
+    <div class="copy">
+      <img class="brand" src="img/logo-creme.png" alt="Roger Sant" width="1200" height="370">
+      <h1 class="slogan"><span class="hand">meu ponto de vista</span></h1>
+      <p class="bio">Capto cada momento com o meu olhar e transformo o seu evento em uma história para contar ao mundo, para que ele não fique só na memória.</p>
+      <div class="btns">
+        <a class="pill hot" href="#contato">Bora contar uma história</a>
+        <a class="pill glass" href="#trabalhos">Histórias que já contei</a>
+      </div>
+    </div>
+    <span class="scroll-hint" aria-hidden="true"></span>
+  </section>
+
+  <section class="band brands" id="marcas">
+    <div class="wrap reveal">
+      <div class="label">Quem já confiou no meu olhar</div>
+      <h2>Marcas, eventos e artistas com quem já vivi histórias</h2>
+      <div class="logos" id="logos"></div>
+      
+    </div>
+  </section>
+
+  <section class="band gallery" id="trabalhos">
+    <div class="scene" data-scene="forest" data-photo="img/fundo-trabalhos.jpg"></div>
+    <div class="wrap reveal">
+      <div class="label">Trabalhos</div>
+      <h2>O que eu captei</h2>
+    </div>
+    <div class="track" id="works" aria-label="Trabalhos"></div>
+    <p class="caption" id="caption" aria-live="polite"></p>
+    <div class="ctrl"><button id="prev" aria-label="Trabalho anterior">←</button><button id="next" aria-label="Próximo trabalho">→</button></div>
+  </section>
+
+  <section class="band services" id="servicos">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><div class="label">Serviços</div><h2 style="margin-top:14px">Como eu posso contar a sua história</h2></div>
+        <p>Momentos que viram memória pedem alguém presente de verdade, que observa antes de apontar a câmera.</p>
+      </div>
+      <div class="svc reveal" id="svc"></div>
+    </div>
+  </section>
+
+  <section class="band about" id="sobre">
+    <div class="scene" data-scene="forest" data-photo=""></div>
+    <div class="panel reveal">
+      <div class="portrait"><img src="img/sobre.jpg" alt="Roger Sant sorrindo, com a mão apoiada no rosto, numa tarde de sol" width="1200" height="1500" loading="lazy"></div>
+      <div class="txt">
+        <div class="label">Sobre</div>
+        <h2 style="margin-top:14px">Multiartista, publicitário e fanático pelo mundo</h2>
+        <hr>
+        <p>Há três anos trabalho com audiovisual. Em cada evento, me coloco como participante para contar a história como observador, mas com o sentimento que aquele momento transmite.</p>
+        <p>Uno técnica e sentimento para que as suas lembranças continuem vivas.</p>
+        <p class="hand quote">Viver, observar e captar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dusk" id="contato">
+    <div class="scene" data-scene="dusk" data-photo=""></div>
+    <div class="wrap reveal">
+      <div class="label">Contato</div>
+      <h2 style="margin-top:16px">Vamos guardar esse momento?</h2>
+      <p>Me conta o que você está vivendo. A gente conversa e eu te mostro como enxergo a sua história.</p>
+      <div class="btns">
+        <a class="pill" href="https://wa.me/5574999393840">WhatsApp (74) 99939-3840</a>
+        <a class="pill glass" href="https://instagram.com/_rogersantts">@_rogersantts</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Roger Sant · Salvador, Bahia</span><span>Fotografia, vídeo, conteúdo e direção criativa</span></div></footer>
+
+<script>
+{
+  // ===== CONTEÚDO: edite só aqui =====
+  // Trabalhos: "image" é a foto vertical (ex.: "fotos/besocial.jpg"), "link" o vídeo no YouTube ou Vimeo,
+  // "word" a palavra grande que aparece quando a foto abre na tela inteira.
+  // Cada trabalho é um projeto. "pieces" são as entregas dentro dele:
+  // type "video" (horizontal), "story" (vertical 9:16) ou "foto" (4:5).
+  const works = [
+    {title:"Imersão BeSocial", client:"Imersão BeSocial · Edição 2026", word:"Encontro.", tone:["#7d8f6f","#2c4637"], image:"media/besocial/capa-dupla.jpg", cover:"media/besocial/tela.jpg",
+     delivered:["Vídeo institucional"],
+     text:"Produzi o vídeo institucional que abriu a edição de 2026 da Imersão BeSocial, exibido no telão do evento.",
+     pieces:[{type:"video",title:"Vídeo institucional",video:"media/besocial/institucional.mp4",image:"media/besocial/institucional.jpg"}]},
+    {title:"Itaipava no Carnaval", client:"Itaipava · via Content Crush · Carnaval de Salvador", word:"Festa.", tone:["#b9875a","#4a3326"], image:"media/itaipava/capa.jpg",
+     delivered:["Creator mobile"],
+     text:"Fui contratado pela Content Crush como creator mobile e criei conteúdo para a Itaipava durante os quatro dias de Carnaval.",
+     pieces:[{type:"story",title:"No camarote",video:"media/itaipava/camarote.mp4",image:"media/itaipava/camarote.jpg"},
+             {type:"story",title:"No circuito",video:"media/itaipava/circuito.mp4",image:"media/itaipava/circuito.jpg"},
+             {type:"story",title:"Itaipava 0,0%",video:"media/itaipava/produto.mp4",image:"media/itaipava/produto.jpg"}]},
+    {title:"Show da EVA", client:"EVA", word:"Palco.", tone:["#2c4637","#0b1a11"], image:"media/eva/capa.jpg", cover:"media/eva/palco-bracos.jpg",
+     delivered:["Fotografia de show"],
+     text:"Fiz a cobertura fotográfica do show da EVA.",
+     pieces:[{type:"foto",title:"Entrega",photo:"media/eva/palco-bracos.jpg",image:"media/eva/palco-bracos-mini.jpg"},
+             {type:"foto",title:"Voz",photo:"media/eva/voz.jpg",image:"media/eva/voz-mini.jpg"},
+             {type:"foto",title:"Bateria",photo:"media/eva/bateria.jpg",image:"media/eva/bateria-mini.jpg"},
+             {type:"foto",title:"Percussão",photo:"media/eva/percussao.jpg",image:"media/eva/percussao-mini.jpg"},
+             {type:"foto",title:"Encontro no palco",photo:"media/eva/encontro.jpg",image:"media/eva/encontro-mini.jpg"},
+             {type:"foto",title:"Energia",photo:"media/eva/energia.jpg",image:"media/eva/energia-mini.jpg"},
+             {type:"foto",title:"Palco e plateia",photo:"media/eva/plateia.jpg",image:"media/eva/plateia-mini.jpg"},
+             {type:"foto",title:"Intensidade",photo:"media/eva/microfone.jpg",image:"media/eva/microfone-mini.jpg"},
+             {type:"foto",title:"Olhar",photo:"media/eva/olhar.jpg",image:"media/eva/olhar-mini.jpg"}]},
+    {title:"Corrida da Advocacia", client:"CAAB · Corrida da Advocacia 2026 · Salvador", word:"Corrida.", tone:["#6f8a8f","#1f3340"], image:"media/corrida/capa-portico.jpg", cover:"media/corrida/tela-portico.jpg",
+     delivered:["Coordenação de equipe","Storymaker","33 stories","6 posts de feed"],
+     text:"Coordenei uma equipe de três storymakers na Corrida da Advocacia. Juntos, entregamos 33 stories e 6 posts de feed.",
+     pieces:[{type:"story",title:"Largada",video:"media/corrida/largada.mp4",image:"media/corrida/largada.jpg"},
+             {type:"story",title:"Festa no pré-prova",video:"media/corrida/festa.mp4",image:"media/corrida/festa.jpg"},
+             {type:"story",title:"Percurso",video:"media/corrida/percurso.mp4",image:"media/corrida/percurso.jpg"},
+             {type:"story",title:"Medalha",video:"media/corrida/medalha.mp4",image:"media/corrida/medalha.jpg"}]},
+    {title:"Felipe Pezzoni", client:"Felipe Pezzoni · redes sociais", word:"Mar.", tone:["#61B1E6","#034023"], image:"media/pezzoni/capa-ensaio.jpg", cover:"media/pezzoni/tela-ensaio.jpg",
+     delivered:["Criação de conteúdo","Redes sociais"],
+     text:"Faço parte da criação de conteúdo para as redes do Felipe Pezzoni.",
+     pieces:[{type:"story",title:"Mana e Verde Mares, Noronha",video:"media/pezzoni/noronha.mp4",image:"media/pezzoni/noronha.jpg"},
+             {type:"story",title:"Bastidores do ensaio",video:"media/pezzoni/ensaio.mp4",image:"media/pezzoni/ensaio.jpg"},
+             {type:"story",title:"Construindo um álbum comigo",video:"media/pezzoni/album.mp4",image:"media/pezzoni/album.jpg"}]},
+    {title:"Banjo Novo em Castro Alves", client:"Banjo Novo · Castro Alves, Bahia", word:"Roda.", tone:["#64281A","#0b1a11"], image:"media/banjo/capa.jpg", cover:"media/banjo/tela.jpg",
+     delivered:["Storymaker"],
+     text:"Fui o storymaker do Banjo Novo na cobertura em Castro Alves.",
+     pieces:[{type:"story",title:"A viagem",video:"media/banjo/viagem.mp4",image:"media/banjo/viagem.jpg"},
+             {type:"story",title:"A dança",video:"media/banjo/danca.mp4",image:"media/banjo/danca.jpg"},
+             {type:"story",title:"Passagem de som",video:"media/banjo/passagem.mp4",image:"media/banjo/passagem.jpg"},
+             {type:"story",title:"O show",video:"media/banjo/show.mp4",image:"media/banjo/show.jpg"}]}
+  ];
+  // Marcas: "logo" é o arquivo (ex.: "logos/redbull.svg"). Vazio mostra o nome.
+  const brands = [
+    {name:"Spitti", logo:"img/logos/spitti.png", w:244, h:49},
+    {name:"OAB Rondônia", logo:"img/logos/oab-ro.png", w:151, h:79},
+    {name:"Itaipava", logo:"img/logos/itaipava.png", w:131, h:91},
+    {name:"Imersão BeSocial", logo:"img/logos/besocial.png", w:191, h:62},
+    {name:"Disk Bananas", logo:"img/logos/diskbananas.png", w:79, h:88},
+    {name:"Banda Eva", logo:"img/logos/eva.png", w:168, h:71},
+    {name:"Finotrato", logo:"img/logos/finotrato.png", w:247, h:48},
+    {name:"Caixa de Assistência dos Advogados de Rondônia", logo:"img/logos/caab.png", w:177, h:67}
+  ];
+  const services = [
+    {title:"Ensaios", text:"Para guardar uma fase da sua vida do jeito que ela é agora, com naturalidade e sem pose forçada.", icon:'<circle cx="17" cy="18" r="6"/><path d="M5 11 h5 l2 -3 h10 l2 3 h5 v17 h-24z"/>'},
+    {title:"Storymaker", text:"Cobertura em tempo real nos stories, para a sua marca estar presente enquanto tudo acontece.", icon:'<rect x="10" y="4" width="14" height="26" rx="3"/><path d="M15 26 h4"/>'},
+    {title:"Direção criativa", text:"Conceito e direção para artistas, videoclipes e marcas que querem contar algo de verdade.", icon:'<path d="M6 28 C12 18 18 14 28 6 M20 8 l8 -2 -2 8"/>'},
+    {title:"Creator", text:"Conteúdo criado com a minha linguagem, para marcas que querem falar com as pessoas de um jeito real.", icon:'<path d="M17 5 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>'}
+  ];
+  // ===== fim do conteúdo =====
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Cenas de névoa em camadas, usadas enquanto não há foto
+  const palettes = {
+    dawn:{sky:["#cfd6c4","#e8e3cd"],sun:"#fff6dc",ridges:["#aebba6","#86a08c","#5f7d68","#3a5c47","#1d3d2b","#0b2417"]},
+    forest:{sky:["#2a3d31","#5f7565"],sun:"#cfd9c4",ridges:["#4a6352","#37503f","#25402f","#173222","#0e2418","#08180f"]},
+    dusk:{sky:["#7e5a46","#d79a62"],sun:"#ffd8a0",ridges:["#9a7560","#6c5444","#463c31","#2a2d22","#172116","#0b150e"]}
+  };
+  const ridge = (base, amp, seed) => {
+    let d = `M0 900 L0 ${base}`;
+    for (let x = 0; x <= 1440; x += 60) {
+      const y = base + Math.sin(x / 210 + seed) * amp + Math.sin(x / 83 + seed * 2.3) * amp * .35 + Math.sin(x / 37 + seed * 5) * amp * .12;
+      d += ` L${x} ${y.toFixed(1)}`;
+    }
+    return d + " L1440 900Z";
+  };
+  const sceneSVG = (name, uid) => {
+    const p = palettes[name], bases = [430, 500, 570, 640, 720, 800];
+    let s = `<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+      <linearGradient id="s${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient>
+      <radialGradient id="g${uid}"><stop offset="0" stop-color="${p.sun}" stop-opacity=".9"/><stop offset="1" stop-color="${p.sun}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="f${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecd0" stop-opacity="0"/><stop offset=".5" stop-color="#f3ecd0" stop-opacity=".55"/><stop offset="1" stop-color="#f3ecd0" stop-opacity="0"/></linearGradient>
+      <filter id="b${uid}"><feGaussianBlur stdDeviation="14"/></filter></defs>
+      <rect width="1440" height="900" fill="url(#s${uid})"/>
+      <g class="layer" data-speed=".05"><circle cx="980" cy="360" r="320" fill="url(#g${uid})"/></g>`;
+    p.ridges.forEach((c, i) => {
+      s += `<g class="layer" data-speed="${(.08 + i * .06).toFixed(2)}"><path d="${ridge(bases[i], 46 - i * 4, i * 1.7 + uid)}" fill="${c}"/>`;
+      if (i < 4) s += `<rect class="fog" x="-100" y="${bases[i] - 50}" width="1640" height="140" fill="url(#f${uid})" filter="url(#b${uid})" opacity="${.75 - i * .12}"/>`;
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  };
+  document.querySelectorAll(".scene").forEach((el, i) => {
+    el.innerHTML = el.dataset.photo ? `<div class="photo layer" data-speed=".12" style="background-image:url('${esc(el.dataset.photo)}')"></div>` : sceneSVG(el.dataset.scene, i);
+  });
+
+  // Marcas e serviços
+  document.getElementById("logos").innerHTML = brands.map(b =>
+    `<div class="logo-slot">${b.logo ? `<img src="${esc(b.logo)}" alt="${esc(b.name)}" width="${+b.w}" height="${+b.h}" loading="lazy">` : esc(b.name)}</div>`).join("");
+  document.getElementById("svc").innerHTML = services.map(s =>
+    `<article><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s.icon}</svg>
+     <div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></article>`).join("");
+
+  // Galeria em carrossel
+  const fogTile = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 460' preserveAspectRatio='none'%3E%3Cpath d='M0 300 C70 260 140 280 300 250 V460 H0Z' fill='%23081a10' opacity='.35'/%3E%3Cpath d='M0 360 C110 330 200 370 300 340 V460 H0Z' fill='%23081a10' opacity='.55'/%3E%3Crect y='250' width='300' height='70' fill='%23f3ecd0' opacity='.12'/%3E%3C/svg%3E\") center/cover";
+  const bgOf = w => w.image ? `url('${esc(w.image)}') center/cover` : `${fogTile},linear-gradient(175deg,${esc(w.tone[0])},${esc(w.tone[1])})`;
+  const track = document.getElementById("works"), caption = document.getElementById("caption");
+  track.innerHTML = works.map((w, i) =>
+    `<button class="card" data-i="${i}" aria-label="${esc(w.title)}"><i></i><span>${esc(w.title)}</span></button>`).join("");
+  const cards = [...track.children];
+  cards.forEach((c, i) => { c.querySelector("i").style.background = bgOf(works[i]); });
+  let active = -1;
+  const center = i => { const c = cards[i]; track.scrollTo({left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior: calm ? "auto" : "smooth"}); };
+  const setActive = () => {
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, dist = Infinity;
+    cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < dist) { dist = d; best = i; } });
+    if (best === active) return;
+    active = best;
+    cards.forEach((c, i) => c.classList.toggle("active", i === best));
+    const w = works[best];
+    caption.innerHTML = `<b>${esc(w.title)}</b>${w.delivered.map(esc).join(" · ")} · clique para ver`;
+  };
+  let tick = false;
+  track.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { setActive(); tick = false; }); } }, {passive: true});
+  document.getElementById("prev").addEventListener("click", () => center(Math.max(0, active - 1)));
+  document.getElementById("next").addEventListener("click", () => center(Math.min(cards.length - 1, active + 1)));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); center(Math.min(cards.length - 1, active + 1)); cards[Math.min(cards.length - 1, active + 1)].focus({preventScroll: true}); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); center(Math.max(0, active - 1)); cards[Math.max(0, active - 1)].focus({preventScroll: true}); }
+  });
+  const startAt = Math.floor(cards.length / 2);
+  const c0 = cards[startAt];
+  track.scrollLeft = c0.offsetLeft - (track.clientWidth - c0.offsetWidth) / 2;
+  setActive();
+  addEventListener("resize", () => center(active));
+
+  // Abrir em tela inteira
+  let full = null, from = null;
+  const openWork = card => {
+    if (full) return;
+    const w = works[card.dataset.i], r = card.getBoundingClientRect();
+    from = card;
+    full = document.createElement("div");
+    full.className = "full";
+    full.setAttribute("role", "dialog");
+    full.setAttribute("aria-label", w.title);
+    Object.assign(full.style, {top: r.top + "px", left: r.left + "px", width: r.width + "px", height: r.height + "px"});
+    full.innerHTML = `<div class="cover"><i></i>
+        <div class="word"><h3>${esc(w.title)}</h3><p>${esc(w.client)}</p><span class="down">role para ver o projeto</span></div></div>
+      <button class="x" aria-label="Fechar">×</button>
+      <section class="proj">
+        <div class="proj-head">
+          <div><h4>${esc(w.title)}</h4><div class="client">${esc(w.client)}</div><div class="tags">${w.delivered.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
+          <p>${esc(w.text)}</p>
+        </div>
+        <div class="pieces">${w.pieces.map((p, k) => { const t = p.type === "video" || p.type === "foto" ? p.type : "story";
+          return (p.video || p.photo) ? `<button class="piece ${t}" data-play="${k}" aria-label="${esc(p.title)}"><div class="ph" data-k="${k}"><b></b></div></button>`
+                         : `<a class="piece ${t}" href="${esc(p.link || "#")}" aria-label="${esc(p.title)}"><div class="ph" data-k="${k}"><b></b></div></a>`; }).join("")}</div>
+        <div class="btns" style="margin-top:48px"><a class="pill hot" href="#contato" data-close>Bora contar a sua história</a></div>
+      </section>`;
+    full.querySelectorAll(".ph").forEach(el => { const p = w.pieces[el.dataset.k]; el.style.background = p.image ? `url('${esc(p.image)}') center/cover` : bgOf({tone:w.tone}); });
+    full.querySelector("[data-close]").addEventListener("click", () => closeWork());
+    full.querySelectorAll("[data-play]").forEach(btn => btn.addEventListener("click", () => playPiece(w.pieces[btn.dataset.play], btn)));
+    full.querySelector("i").style.background = w.cover ? `url('${esc(w.cover)}') center/cover` : bgOf(w);
+    document.body.appendChild(full);
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => requestAnimationFrame(() => full.classList.add("open")));
+    full.querySelector(".x").addEventListener("click", closeWork);
+    setTimeout(() => full && full.querySelector(".x").focus(), 900);
+  };
+  const player = document.createElement("div");
+  player.className = "player"; player.setAttribute("role", "dialog"); player.setAttribute("aria-label", "Vídeo");
+  player.innerHTML = `<button class="x" aria-label="Fechar">×</button><video controls playsinline preload="none"></video><img alt=""><p></p>`;
+  document.body.appendChild(player);
+  const pv = player.querySelector("video");
+  let lastBtn = null;
+  const playPiece = (p, btn) => {
+    lastBtn = btn;
+    const pi = player.querySelector("img");
+    player.querySelector("p").textContent = p.title;
+    if (p.video) { pi.hidden = true; pv.hidden = false; pv.src = p.video; if (p.image) pv.poster = p.image; }
+    else { pv.hidden = true; pi.hidden = false; pi.src = p.photo; pi.alt = p.title; }
+    player.classList.add("on");
+    if (p.video) pv.play().catch(() => {});
+    player.querySelector(".x").focus();
+  };
+  const closePlayer = () => { if (!player.classList.contains("on")) return false; pv.pause(); pv.removeAttribute("src"); pv.load(); player.classList.remove("on"); lastBtn && lastBtn.focus(); return true; };
+  player.querySelector(".x").addEventListener("click", closePlayer);
+  player.addEventListener("click", e => { if (e.target === player) closePlayer(); });
+  const closeWork = () => {
+    if (!full) return;
+    const el = full, r = from.getBoundingClientRect();
+    el.scrollTop = 0;
+    Object.assign(el.style, {top: r.top + "px", left: r.left + "px", width: r.width + "px", height: r.height + "px"});
+    el.classList.remove("open");
+    setTimeout(() => el.remove(), 900);
+    document.body.style.overflow = "";
+    from.focus({preventScroll: true});
+    full = null;
+  };
+  track.addEventListener("click", e => {
+    const c = e.target.closest(".card"); if (!c) return;
+    const i = +c.dataset.i;
+    if (i === active) openWork(c); else center(i);
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !closePlayer()) closeWork(); });
+
+  // Aparecer devagar ao rolar
+  const revealer = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); }
+  }, {threshold: .15});
+  document.querySelectorAll(".reveal").forEach(el => revealer.observe(el));
+
+  // Camadas da abertura em velocidades diferentes
+  const heroLayers = [...document.querySelectorAll(".hero .layer")];
+  const header = document.getElementById("top");
+  let ticking = false;
+  const onScroll = () => {
+    const y = scrollY;
+    header.classList.toggle("solid", y > 60);
+    if (!calm && y < innerHeight * 1.2) for (const l of heroLayers) l.style.transform = `translateY(${-y * l.dataset.speed}px)`;
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  onScroll();
+}
+</script>
+</body>
+</html>
