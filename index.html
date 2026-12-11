@@ -205,7 +205,8 @@ button.piece:focus-visible .ph{outline:2px solid var(--orange);outline-offset:4p
 
 /* contato ao entardecer */
 .dusk{text-align:center;overflow:hidden;min-height:620px;display:grid;place-items:center}
-.dusk::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,26,17,.2),rgba(11,26,17,.75))}
+.dusk .scene .photo{background-position:62% center}
+.dusk::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(11,26,17,.45),rgba(11,26,17,.1) 70%),linear-gradient(rgba(11,26,17,0) 40%,rgba(11,26,17,.6))}
 .dusk .wrap{z-index:2}
 .dusk h2{font-size:clamp(44px,6.4vw,84px)}
 .dusk p{max-width:48ch;margin:18px auto 0;color:var(--mist);font-size:21px}
@@ -295,7 +296,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   </section>
 
   <section class="band dusk" id="contato">
-    <div class="scene" data-scene="dusk" data-photo=""></div>
+    <div class="scene" data-scene="dusk" data-photo="img/contato.jpg"></div>
     <div class="wrap reveal">
       <div class="label">Contato</div>
       <h2 style="margin-top:16px">Vamos guardar esse momento?</h2>
